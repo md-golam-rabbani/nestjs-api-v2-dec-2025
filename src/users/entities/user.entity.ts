@@ -29,6 +29,30 @@ export class User {
   @Column({ type: 'boolean', default: true })
   isActive: boolean = true;
 
+  @IsOptional()
+  @Column({ type: 'varchar', nullable: true })
+  password?: string;
+
+  @IsOptional()
+  @Column({ type: 'varchar', nullable: true })
+  refreshToken?: string;
+
+  @IsOptional()
+  @Column({ type: 'timestamp', nullable: true })
+  refreshTokenExpiresAt?: Date;
+
+  @IsOptional()
+  @Column({ type: 'varchar', nullable: true })
+  otp?: string;
+
+  @IsOptional()
+  @Column({ type: 'timestamp', nullable: true })
+  otpExpiresAt?: Date;
+
+  @IsOptional()
+  @Column({ type: 'boolean', default: false })
+  isVerified?: boolean;
+
   @Column({ type: 'timestamp' })
   createdAt: Date;
 
