@@ -6,6 +6,14 @@ import { UserListFilterDto } from './dto/request/user-list-filter.dto';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ObjectId } from 'mongodb';
 
+interface CreateUserWithPasswordDto {
+  email: string;
+  password: string;
+  firstName: string;
+  lastName?: string;
+  phone: string;
+}
+
 @Injectable()
 export class UsersRepository {
   constructor(
@@ -17,8 +25,56 @@ export class UsersRepository {
     return await this.repository.save(user);
   }
 
+  async createWithPassword(
+    createUserDto: CreateUserWithPasswordDto,
+  ): Promise<User> {
+    const user = this.repository.create(createUserDto);
+    return await this.repository.save(user);
+  }
+
   async findByEmail(email: string): Promise<User | null> {
-    return await this.repository.findOne({ where: { email } });
+    return await this.repository.findOne({
+      where: { email },
+      select: [
+        '_id',
+        'email',
+        'firstName',
+        'lastName',
+        'phone',
+        'password',
+        'isActive',
+        'refreshTokenHash',
+        'createdAt',
+        'updatedAt',
+      ],
+    });
+  }
+
+  async findByIdWithRefreshToken(id: string): Promise<User | null> {
+    return await this.repository.findOne({
+      where: { _id: new ObjectId(id) },
+      select: [
+        '_id',
+        'email',
+        'firstName',
+        'lastName',
+        'phone',
+        'isActive',
+        'refreshTokenHash',
+        'createdAt',
+        'updatedAt',
+      ],
+    });
+  }
+
+  async updateRefreshToken(
+    userId: string,
+    refreshTokenHash: string | null,
+  ): Promise<void> {
+    await this.repository.updateOne(
+      { _id: new ObjectId(userId) },
+      { $set: { refreshTokenHash } },
+    );
   }
 
   async findAll(): Promise<User[]> {
@@ -26,7 +82,19 @@ export class UsersRepository {
   }
 
   async findById(id: string): Promise<User | null> {
-    return await this.repository.findOne({ where: { _id: new ObjectId(id) } });
+    return await this.repository.findOne({
+      where: { _id: new ObjectId(id) },
+      select: [
+        '_id',
+        'email',
+        'firstName',
+        'lastName',
+        'phone',
+        'isActive',
+        'createdAt',
+        'updatedAt',
+      ],
+    });
   }
 
   async update(

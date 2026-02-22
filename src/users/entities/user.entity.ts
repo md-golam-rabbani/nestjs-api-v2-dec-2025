@@ -25,6 +25,12 @@ export class User {
   @Column({ type: 'varchar', length: 25 })
   phone: string;
 
+  @Column({ type: 'varchar', select: false })
+  password: string;
+
+  @Column({ type: 'varchar', select: false, nullable: true })
+  refreshTokenHash?: string | null;
+
   @IsOptional()
   @Column({ type: 'boolean', default: true })
   isActive: boolean = true;
