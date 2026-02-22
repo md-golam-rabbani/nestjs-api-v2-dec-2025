@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -13,7 +14,7 @@ async function bootstrap() {
   });
 
   // Apply ValidationPipe globally for incoming request DTOs
-  // app.useGlobalPipes(new ValidationPipe({ transform: true }));
+  app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
 
   // Apply ClassSerializerInterceptor globally for outgoing responses
   // app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));

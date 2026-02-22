@@ -1,3 +1,4 @@
+import { Exclude } from 'class-transformer';
 import { IsOptional } from 'class-validator';
 import {
   BeforeInsert,
@@ -10,30 +11,39 @@ import {
 @Entity('users')
 export class User {
   @ObjectIdColumn()
-  _id: string;
+  _id!: string;
 
   @Column({ type: 'varchar', length: 255 })
-  firstName: string;
+  firstName!: string;
 
   @IsOptional()
   @Column({ type: 'varchar', length: 25, nullable: true })
   lastName?: string;
 
   @Column({ length: 100, unique: true })
-  email: string;
+  email!: string;
 
   @Column({ type: 'varchar', length: 25 })
-  phone: string;
+  phone!: string;
+
+  @Column({ type: 'varchar' })
+  @Exclude()
+  password!: string;
+
+  @IsOptional()
+  @Column({ type: 'varchar', nullable: true })
+  @Exclude()
+  refreshToken?: string | null;
 
   @IsOptional()
   @Column({ type: 'boolean', default: true })
   isActive: boolean = true;
 
   @Column({ type: 'timestamp' })
-  createdAt: Date;
+  createdAt!: Date;
 
   @Column({ type: 'timestamp' })
-  updatedAt: Date;
+  updatedAt!: Date;
 
   @BeforeInsert()
   setDatesBeforeInsert() {
