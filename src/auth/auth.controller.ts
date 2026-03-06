@@ -37,6 +37,5 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   async logout(@Req() req: RequestWithUser) {
     await this.authService.logout(req.user._id.toString());
-    return { message: 'Logged out successfully' };
   }
 }
